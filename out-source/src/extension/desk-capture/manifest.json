@@ -1,0 +1,99 @@
+{
+  "manifest_version": 3,
+  "name": "Tax Desk Capture",
+  "short_name": "Desk Capture",
+  "version": "1.5.0",
+  "description": "Captures GST notice/order PDFs and portal files for Billing; fills saved portal logins while leaving the captcha to you.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "Tax Desk Capture",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "background": {
+    "service_worker": "bg.js"
+  },
+  "permissions": [
+    "downloads",
+    "storage",
+    "sidePanel",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.gst.gov.in/*",
+        "*://*.incometax.gov.in/*",
+        "*://*.incometaxindia.gov.in/*",
+        "*://*.tdscpc.gov.in/*",
+        "*://*.mca.gov.in/*",
+        "*://*.ewaybillgst.gov.in/*",
+        "*://*.proteantech.in/*",
+        "*://*.utiitsl.com/*",
+        "*://*.epfindia.gov.in/*",
+        "*://*.esic.gov.in/*",
+        "*://*.udyamregistration.gov.in/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://billing.bill2file.in/*",
+        "https://*.bill2file.in/*",
+        "https://*.run.app/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*",
+        "http://*/*"
+      ],
+      "js": [
+        "billing.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://services.gst.gov.in/*",
+        "*://*.ewaybillgst.gov.in/*",
+        "https://einvoice1.gst.gov.in/*",
+        "https://einvoice2.gst.gov.in/*",
+        "https://eportal.incometax.gov.in/*",
+        "https://www.tdscpc.gov.in/*"
+      ],
+      "js": [
+        "autofill.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://services.gst.gov.in/*"
+      ],
+      "js": [
+        "notices.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

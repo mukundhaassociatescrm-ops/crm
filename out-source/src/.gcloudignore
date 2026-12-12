@@ -1,0 +1,6 @@
+drive.ini
+*.exe
+*.bat
+*.zip
+*.txt
+!vendor/modules.txt

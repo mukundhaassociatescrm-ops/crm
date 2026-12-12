@@ -1,0 +1,20 @@
+:root{--bg:#f4f6f3;--paper:#fff;--ink:#16211d;--mute:#6f7c76;--line:#dde3df;--accent:#0b6b57;--soft:#e3f2ec;--warn:#a86a12;--bad:#b3362a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#111614;--paper:#181f1c;--ink:#e3ebe7;--mute:#93a09a;--line:#2c3631;--accent:#5fc0a6;--soft:#1d3029;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 system-ui,"Segoe UI",sans-serif;padding:12px}
+header{display:flex;gap:10px;align-items:center;margin-bottom:12px}header img{width:28px;height:28px}.sub{color:var(--mute);font-size:12px}
+h2{font-size:15px;margin:4px 0 10px}h3{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute);margin-bottom:10px}
+input{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:7px 9px;width:100%}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:8px 10px;cursor:pointer}
+button.pri{background:var(--accent);border-color:var(--accent);color:#fff}button:disabled{opacity:.5;cursor:default}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.cur{border-color:var(--accent);box-shadow:0 0 0 2px var(--soft)}.cur .k{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.cur b{display:block;font-size:15px;margin:2px 0}.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.none{color:var(--warn)}
+#res .it,#det .it{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin:6px 0;cursor:pointer}
+#res .it:hover,#det .it:hover{border-color:var(--accent)}#det .it{background:var(--soft);border-color:transparent}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
+.tg{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:12.5px;margin:6px 0}.tg input{width:auto}
+.msg{font-size:12px;color:var(--mute);min-height:16px;margin:4px 0}.msg.bad{color:var(--bad)}
+.log div{border-bottom:1px solid var(--line);padding:5px 0;font-size:12px}.log .t{color:var(--mute);font-size:11px}
+footer{margin-top:16px;font-size:12px;color:var(--mute)}a{color:var(--accent)}
