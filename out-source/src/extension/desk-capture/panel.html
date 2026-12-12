@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Tax Desk Capture</title>
+<link rel="stylesheet" href="panel.css"></head><body>
+<header><img src="icon32.png" alt=""><div><b>Tax Desk Capture</b><div class="sub" id="who">Not connected</div></div></header>
+<section id="connect" hidden>
+  <h2>Connect to your desk</h2>
+  <label>Desk address<input id="cDesk" value="https://desk.bill2file.in"></label>
+  <p class="hint">1. <a href="#" id="cOpen">Open the desk</a> (signed in) – it shows a key for this browser.<br>2. Paste the key here.</p>
+  <label>Key<input id="cKey" placeholder="36 letters/numbers from the desk" autocomplete="off" spellcheck="false"></label>
+  <button class="pri" id="cGo">Connect</button><p class="msg" id="cMsg"></p>
+  <p class="hint">Only Mukundha Billing, no desk? <a href="#" id="cBillOnly">Link Billing only</a></p>
+</section>
+<section id="main" hidden>
+  <div class="card cur" id="cur"></div>
+  <div id="det"></div>
+  <input type="search" id="q" placeholder="Find client – name, PAN, GSTIN, file no.">
+  <div id="res"></div>
+  <div class="acts"><button class="pri" id="bPage">Save this page as PDF</button><button id="bFill">Fill login ID</button></div>
+  <p class="msg" id="aMsg"></p>
+  <label class="tg"><input type="checkbox" id="tAuto"> Save portal downloads to the client automatically</label>
+  <label class="tg"><input type="checkbox" id="tAll"> Also downloads from other websites</label>
+  <details class="card" id="billBox"><summary><b>Mukundha Billing</b> <span class="sub" id="billSt">not linked</span></summary>
+    <p class="hint">GST portal GSTR-1 / GSTR-3B PDFs and e-way bill PDFs you download are also kept in Billing (by client and month; e-way bills with their invoice). Key: Billing › Settings › GST filing › Desk Capture link.</p>
+    <label>Billing address<input id="bUrl" placeholder="https://billing.bill2file.in"></label>
+    <label>Key<input id="bKey" placeholder="mbc_…" autocomplete="off" spellcheck="false"></label>
+    <div class="acts"><button class="pri" id="bSave">Save &amp; test</button><button id="bClear">Remove</button></div><p class="msg" id="bMsg"></p>
+  </details>
+  <h3>Recent</h3><div id="log" class="log"></div>
+  <footer><a href="#" id="bDesk">Open desk</a> · <a href="#" id="bOff">Disconnect</a></footer>
+</section>
+<script src="pdf-lib.min.js"></script>
+<script src="panel.js"></script>
+</body></html>
